@@ -26,10 +26,17 @@ def login():
         return render_template("login.html")
 
 
+
 @app.route ("/")
 def index():
     
     return render_template("index.html")
+
+@app.route ("/feed")
+def feed():
+    # user = session.get("user")
+    # return render_template ("feed.html", user = session["user"])
+    return render_template("feed.html", user = session.get("user"))
 
 @app.route ("/scammed")
 def scammed():

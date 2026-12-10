@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+    color-scheme: light;
+    font-family: 'Segoe UI', sans-serif;
+    color: #17211d;
+    background: #f2f5ef;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: #e9ebee;
+    color: #17211d;
+    font-family: inherit;
+}
+
+header {
+    min-height: 76px;
+    padding: 12px clamp(20px, 6vw, 88px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid #d9e0d8;
+    background: rgba(250, 251, 247, 0.82);
+}
+
+.logoContainer {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+}
+
+.logo_image {
+    display: block;
+    width: auto;
+    height: 34px;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a,
+a {
+    color: #42534a;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+nav a {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+nav a:hover,
+a:hover {
+    color: #28734e;
+}
+
+main {
+    min-height: calc(100vh - 77px);
+    display: grid;
+    place-items: center;
+    padding: 64px 20px;
+}
+
+main > * {
+    width: min(100%, 440px);
+}
+
+main > p {
+    margin: 0 auto 14px;
+    color: #56705e;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.7;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+main > form {
+    width: min(100%, 440px);
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 48px);
+    border: 1px solid #dce5dc;
+    border-radius: 10px;
+    background: #fbfcf9;
+    box-shadow: 0 24px 70px rgba(28, 52, 37, 0.10), 0 3px 10px rgba(28, 52, 37, 0.04);
+}
+
+form p {
+    margin: 0 0 9px;
+    color: #26372d;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+form p:has(+ p input) {
+    margin-bottom: 9px;
+}
+
+form p:has(input) {
+    margin-bottom: 24px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #cbd7cc;
+    border-radius: 5px;
+    outline: none;
+    background: #fff;
+    color: #17211d;
+    font: inherit;
+    font-size: 0.9rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #32805a;
+    box-shadow: 0 0 0 3px rgba(50, 128, 90, 0.14);
+}
+
+input[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 5px;
+    background: #246b49;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+input[type="submit"]:hover {
+    transform: translateY(-1px);
+    background: #1b583b;
+}
+
+input[type="submit"]:focus-visible {
+    outline: 3px solid rgba(50, 128, 90, 0.28);
+    outline-offset: 3px;
+}
+
+footer {
+    display: none;
+}
+
+main > .mainPage {
+    width: 100%;
+    max-width: 1000px;
+    align-self: start;
+    display: flex;
+    gap: 16px;
+}
+
+.leftSideBar {
+    width: 20%;
+}
+
+.sideLink {
+    display: block;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.sideLink:hover {
+    background: #e4e6e9;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.mainFeed {
+    width: 50%;
+}
+
+.activityTab {
+    width: 30%;
+}
+
+.island {
+    background: #f5f6f7;
+    border: 1px solid #dce5dc;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+
+.island.activityTab {
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.island.activityTab h5,
+.island.activityTab p {
+    margin: 0;
+}
+
+.island.activityTab h5,
+.island.activityTab a {
+    color: #385898;
+}
+
+.stories {
+    display: flex;
+    gap: 8px;
+}
+
+.placeholder {
+    flex: 1;
+    height: 200px;
+    min-width: 0;
+    width: 100%;
+    object-fit: cover;
+    background: #ccc;
+    border-radius: 8px;
+}

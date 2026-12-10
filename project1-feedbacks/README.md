@@ -3,13 +3,17 @@
 
 ## Journal (Nat's project)
 
-#### Description:
+#### Description
+
 This project lets its users type out their thoughts and save each of these thoughts as individual "posts". The NLP structure in the back-end would record every typing statistics behind every keys typed, whether it's the amount of time you waited before typing again, the words the user hesitated before typing, or the typos, and etc.
 
 I think the most impressive thing about this whole project was the nlp structure itself. One thing I liked from this project was the attention to the UI, the website's design was very clean with the usage of a mono typeface here. Another aspect that I found compelling in this project was the organization of the data.
 
 
-#### Feedback:
+#### Feedback
+
+
+
 
 
 

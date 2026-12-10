@@ -1,6 +1,6 @@
-from flask_pymongo import PyMongo
 from dotenv import load_dotenv
 from flask import Flask,render_template,request
+from flask_pymongo import PyMongo
 import os
 
 
@@ -9,7 +9,6 @@ db_user = os.getenv('MONGODB_USERNAME')
 db_pass = os.getenv('MONGODB_PASSWORD')
 print(db_user)
 
-# THIS IS A WAY TO CONNECT TO MONGO DB USING FLASK AND PYTHON
 uri = os.getenv("MONGODB_URI")
 app = Flask(__name__)
 # set a config var

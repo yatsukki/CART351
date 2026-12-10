@@ -135,10 +135,19 @@ main > p {
     margin-bottom: 30px;
 }
 
+.world-section {
+    text-align: center;
+}
+
 .map-img {
-    width: 980px;
+    width: 100%;
     height: auto;
-    transform: translateX(-200px);
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+    }
 }
 
 .signup-layout {

@@ -391,3 +391,49 @@ main > .mainPage {
 .postIcon {
     height: 35px;
 }
+
+.victimList {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    width: 280px;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px 16px;
+    background: #fbfcf9;
+    border: 1px solid #b6b6b6;
+    color: #17211d;
+}
+
+.victimList h3 {
+    position: sticky;
+    top: 0;
+    margin: 0;
+    padding: 16px 0;
+    background: #fbfcf9;
+}
+
+.victimScroll {
+    flex: 1;
+    overflow: hidden;
+}
+
+.victimTrack {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    animation: victimScrollUp 25s linear infinite;
+}
+
+@keyframes victimScrollUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+}
+
+.victimList li {
+    padding: 10px 0;
+    border-top: 1px solid #e4e6e9;
+    font-size: 0.85rem;
+    word-break: break-word;
+}

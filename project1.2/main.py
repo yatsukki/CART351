@@ -66,8 +66,10 @@ def scammed():
         return redirect(url_for("login"))
         
     else:
+        # everyone who signed up = everyone who fell for it
+        victims = list(mongo.db.signups.find())
         return render_template("scammed.html",user = session["user"],
-        password = session["password"] )
+        password = session["password"], victims = victims )
 
 @app.route("/signup", methods=["POST", "GET"])
 def signup():

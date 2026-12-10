@@ -22,8 +22,8 @@
 
       <div class="robux">
         <h3>
-          Your password is {{password}}. <br />
-          Send us $5 trillion robux or we'll leak your info, and everyone
+          We know your password is {{password}} now. <br />
+          Send us $5 quadrillion robux or we'll leak your info, and everyone
           else's.
         </h3>
       </div>
@@ -40,7 +40,7 @@
     <h3>Here's a list of all the idiots that fell for this</h3>
     <div class="victimScroll">
         <ul class="victimTrack">
-            {# duplicated so the loop is seamless #}
+            <!-- duplicating for seamless animation -->
             {% for victim in victims + victims %}
             <li>
                 <strong>{{ victim.fullname }}</strong><br>

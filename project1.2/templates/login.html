@@ -3,12 +3,15 @@
 {% block content %}
 
 <p>hello input ur information lol</p>
-<form action="#" method="post">
+<form action="{{ url_for('signup') }}" method="post">
+    <p>Full Name:</p>
+    <p><input type="text" name="fullname"></p>
+
     <p>Email:</p>
-    <p><input type="text" name="name"></p>
+    <p><input type="text" name="email"></p>
 
     <p>password</p>
-    <p><input type="password" name="p_word" id="pwd"></p>
+    <p><input type="password" name="password" id="pwd"></p>
     <input type="submit" value="Login" name="submit">
 
 </form>

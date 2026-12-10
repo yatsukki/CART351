@@ -1,30 +1,46 @@
 from flask import Flask, render_template,request,redirect,url_for,session
-import json, os
+
+from flask_pymongo import PyMongo
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
 app = Flask(__name__)
 
-app.secret_key = "hola"
+app.secret_key = os.getenv("SECRET_KEY")
 
-# specify route
+app.config["MONGO_URI"] = os.getenv("MONGODB_URI")
+
+mongo = PyMongo(app)
+
+
 @app.route ("/login", methods= ["POST", "GET"])
 def login():
     if request.method == "POST":
+        name = request.form["fullname"]
         user = request.form["name"]
-        pwd = request.form ["p_word"]
-        # make dictionary key (user) and put it beside session and give it a value (value being my request.form which is user)
-        session["user"] = user
-        session["password"] = pwd
-        # put all the info in  there
-        data = []
-        if os.path.exists("data.json"):
-            with open("data.json") as f:
-                data = json.load(f)
-        data.append({"user": user, "password": pwd})
-        with open("data.json", "w") as f:
-            json.dump(data, f, indent=2)
-        return redirect(url_for("scammed"))
+        pswd = request.form ["p_word"]
+
+        existing_user = mongo.db.signups.find_one({
+            "fullname": name,
+            "email": user,
+            "password": pswd
+        })
+        # storing data for the reachedBottom function in the js file
+        if existing_user:
+            session["user"] = existing_user["fullname"]
+            session["password"] = pswd
+            return redirect(url_for("loading"))
+        
+        else:
+            return redirect(url_for("index"))
     else:
         return render_template("login.html")
 
+@app.route ("/loading")
+def loading():
+    return render_template("loading.html")
 
 
 @app.route ("/")
@@ -53,7 +69,27 @@ def scammed():
         return render_template("scammed.html",user = session["user"],
         password = session["password"] )
 
-  
+@app.route("/signup", methods=["POST", "GET"])
+def signup():
+    if request.method == "POST":
+        name = request.form["fullname"]
+        email = request.form["email"]
+        pswd = request.form["password"]
+        
+        # Create an account
+        signup_data = {
+            "fullname": name,
+            "email": email,
+            "password": pswd
+        }
+        mongo.db.signups.insert_one(signup_data)
+        session["user"] = name
+        session["password"] = pswd
+        return redirect(url_for("loading"))
+    else:
+        return redirect(url_for("index"))
+
+
 
 
 app.run(debug = True)
